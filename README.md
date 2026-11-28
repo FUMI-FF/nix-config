@@ -32,6 +32,25 @@ Or explicitly:
 sudo nixos-rebuild switch --flake .#fumi-main
 ```
 
+## Hyprland monitor shortcuts
+
+| Input | Action |
+| --- | --- |
+| Super + Left / Right | Focus the monitor to the left / right |
+| Super + Shift + Left / Right | Move the active window to the monitor to the left / right |
+| Super + Ctrl + Left / Right | Focus the window to the left / right |
+| Super + Shift + wheel up / down | Focus the monitor to the left / right |
+| Super + left-button drag | Move a window, including across monitors |
+| Super + wheel up / down | Switch to the previous / next workspace |
+
+Moving the pointer over a window also focuses it (`follow_mouse = 1`).
+Monitor directions follow the configured display positions (`monitor=,preferred,auto,1`).
+These bindings use Hyprland's [dispatchers](https://wiki.hypr.land/0.52.0/Configuring/Dispatchers/)
+and [mouse bindings](https://wiki.hypr.land/0.52.0/Configuring/Binds/#mouse-binds).
+
+After editing these repository files, apply them with the rebuild command above.
+If the running session has not picked up the new configuration, run `hyprctl reload`.
+
 ## Add a new machine
 
 Replace `<new-host>` with the new machine name.
