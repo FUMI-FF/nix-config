@@ -48,8 +48,27 @@ Monitor directions follow the configured display positions (`monitor=,preferred,
 These bindings use Hyprland's [dispatchers](https://wiki.hypr.land/0.52.0/Configuring/Dispatchers/)
 and [mouse bindings](https://wiki.hypr.land/0.52.0/Configuring/Binds/#mouse-binds).
 
+Each monitor's Waybar lists only the workspaces assigned to that monitor
+(`all-outputs = false`). The workspace currently visible on each monitor has a
+green underline; the workspace receiving keyboard input has a brighter glow.
+Workspace buttons follow their monitor assignment when workspaces move between
+monitors. See Waybar's [Hyprland workspaces documentation](https://github.com/Alexays/Waybar/wiki/Module:-Hyprland#workspaces).
+
 After editing these repository files, apply them with the rebuild command above.
 If the running session has not picked up the new configuration, run `hyprctl reload`.
+For Waybar changes, restart Waybar after rebuilding (or log out and back in).
+
+## Bluetooth menu
+
+Click the Bluetooth icon in Waybar to open a compact menu at the top right.
+Connected devices appear first. Click a connected device to disconnect it, or
+a paired device to reconnect it. The menu also offers a Bluetooth power toggle
+and a link to Blueman for pairing new devices. Right-click the icon to open
+Blueman directly. Hover over the icon to see all connected device names.
+
+After rebuilding, restart Waybar (or log out and back in) to apply the changes.
+The Bluetooth service is enabled on hosts that include
+`modules/nixos/bluetooth-audio.nix`.
 
 ## Add a new machine
 

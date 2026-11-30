@@ -9,12 +9,12 @@
 
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["pulseaudio", "network", "cpu", "memory", "battery", "tray"],
+  "modules-right": ["bluetooth", "pulseaudio", "network", "cpu", "memory", "battery", "tray"],
 
   "hyprland/workspaces": {
     "format": "{name}",
     "on-click": "activate",
-    "all-outputs": true
+    "all-outputs": false
   },
 
   "hyprland/window": {
@@ -35,6 +35,19 @@
     "format-ethernet": "  wired",
     "format-disconnected": "  offline",
     "tooltip-format-wifi": "{essid}\n{ipaddr}"
+  },
+
+  "bluetooth": {
+    "format": "",
+    "format-off": "  off",
+    "format-disabled": "  off",
+    "format-no-controller": "",
+    "format-connected": "  {num_connections}",
+    "tooltip-format": "Bluetooth — クリックで機器一覧",
+    "tooltip-format-connected": "接続中: {num_connections}台\n{device_enumerate}\nクリックで接続・切断",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "bluetooth-menu",
+    "on-click-right": "blueman-manager"
   },
 
   "pulseaudio": {

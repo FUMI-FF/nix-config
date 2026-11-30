@@ -19,6 +19,17 @@
     (vivaldi.override { commandLineArgs = "--ozone-platform=x11"; })
     wofi
     waybar
+    (pkgs.writeShellApplication {
+      name = "bluetooth-menu";
+      runtimeInputs = with pkgs; [
+        bluez
+        wofi
+        blueman
+        libnotify
+        util-linux
+      ];
+      text = builtins.readFile ../dotfiles/waybar/bluetooth-menu.sh;
+    })
     eza
     fzf
     starship

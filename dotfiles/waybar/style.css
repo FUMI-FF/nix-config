@@ -21,7 +21,7 @@ window#waybar {
 
 /* common blocks */
 #workspaces button,
-#clock, #cpu, #memory, #network, #pulseaudio, #battery, #tray, #window {
+#clock, #cpu, #memory, #network, #bluetooth, #pulseaudio, #battery, #tray, #window {
   padding: 4px 10px;
   margin: 0 4px;
   border-radius: 10px;
@@ -44,6 +44,13 @@ window#waybar {
   background: rgba(10, 15, 10, 0.6);
 }
 
+/* Visible on this monitor, including when another monitor has focus. */
+#workspaces button.visible {
+  background: rgba(120, 255, 120, 0.18);
+  box-shadow: inset 0 -2px #a6ff9e;
+}
+
+/* The workspace receiving keyboard input. */
 #workspaces button.active {
   background: linear-gradient(
     180deg,
@@ -73,6 +80,16 @@ window#waybar {
 }
 
 /* amber warnings */
+#bluetooth.connected {
+  background: rgba(20, 40, 20, 0.75);
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+  color: #7eea7e;
+  background: rgba(12, 18, 12, 0.45);
+}
+
 #battery.warning {
   color: #ffd27d;
   background: rgba(60, 45, 10, 0.65);
