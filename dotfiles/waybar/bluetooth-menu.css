@@ -1,0 +1,19 @@
+#bluetooth-backdrop {
+  background-color: transparent;
+}
+
+#bluetooth-panel {
+  font-family: "Noto Sans CJK JP", sans-serif;
+  font-size: 14px;
+  background-color: rgba(6, 8, 6, 0.96);
+  color: #a6ff9e;
+  border: 1px solid rgba(120, 255, 120, 0.45);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+#bluetooth-row {
+  padding: 10px;
+  border-radius: 8px;
+}
+#bluetooth-panel label { color: #a6ff9e; }

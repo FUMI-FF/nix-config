@@ -23,12 +23,28 @@
       name = "bluetooth-menu";
       runtimeInputs = with pkgs; [
         bluez
-        wofi
-        blueman
-        libnotify
+        coreutils
+        hyprland
+        jq
+        (python3.withPackages (ps: [ ps.pygobject3 ]))
         util-linux
       ];
-      text = builtins.readFile ../dotfiles/waybar/bluetooth-menu.sh;
+      text = ''
+        export BLUETOOTH_MENU_STYLE=${../dotfiles/waybar/bluetooth-menu.css}
+        export BLUETOOTH_MENU_UI=${../dotfiles/waybar/bluetooth-popup.py}
+        export GI_TYPELIB_PATH=${pkgs.lib.makeSearchPathOutput "out" "lib/girepository-1.0" (
+          with pkgs; [
+            gtk3
+            gtk-layer-shell
+            pango
+            gdk-pixbuf
+            atk
+            harfbuzz
+            glib
+            gobject-introspection
+          ]
+        )}
+      '' + builtins.readFile ../dotfiles/waybar/bluetooth-menu.sh;
     })
     eza
     fzf

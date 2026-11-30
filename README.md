@@ -60,11 +60,13 @@ For Waybar changes, restart Waybar after rebuilding (or log out and back in).
 
 ## Bluetooth menu
 
-Click the Bluetooth icon in Waybar to open a compact menu at the top right.
-Connected devices appear first. Click a connected device to disconnect it, or
-a paired device to reconnect it. The menu also offers a Bluetooth power toggle
-and a link to Blueman for pairing new devices. Right-click the icon to open
-Blueman directly. Hover over the icon to see all connected device names.
+Click the Bluetooth icon in Waybar to open a compact menu below the icon.
+The popup shows connected devices first, followed by disconnected paired devices.
+It only displays status. Click the icon again, click outside the popup on any
+monitor, or press Escape to close it. Clicking a status row keeps it open.
+Device lists are
+queried once each, without waiting for a separate query for every device.
+Right-click the icon to open Blueman settings for pairing and connection changes.
 
 After rebuilding, restart Waybar (or log out and back in) to apply the changes.
 The Bluetooth service is enabled on hosts that include
